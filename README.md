@@ -1,70 +1,173 @@
-# Getting Started with Create React App
+# 🍽️ Restaurant POS System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack restaurant Point of Sale (POS) system with React frontend and Node.js/Express backend connected to MongoDB.
 
-## Available Scripts
+## 📁 Project Structure
 
-In the project directory, you can run:
+```
+rest/
+├── frontend/          # React application
+│   ├── public/
+│   ├── src/
+│   │   ├── context/
+│   │   ├── data/
+│   │   ├── pages/
+│   │   └── ...
+│   └── package.json
+│
+├── backend/           # Node.js/Express API
+│   ├── models/
+│   ├── routes/
+│   ├── server.js
+│   └── package.json
+│
+└── README.md
+```
 
-### `npm start`
+## 🚀 Quick Start
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Prerequisites
+- Node.js (v14 or higher)
+- npm or yarn
+- MongoDB Atlas account (or local MongoDB)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 1. Install Dependencies
 
-### `npm test`
+**Backend:**
+```bash
+cd backend
+powershell.exe -ExecutionPolicy Bypass -Command "npm install"
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+**Frontend:**
+```bash
+cd frontend
+powershell.exe -ExecutionPolicy Bypass -Command "npm install"
+```
 
-### `npm run build`
+### 2. Configure Environment
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The backend is already configured with MongoDB Atlas connection in `backend/.env`:
+```
+PORT=5000
+MONGO_URI=mongodb+srv://malindupvn_db_user:...
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 3. Run the Application
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**Start Backend (Terminal 1):**
+```bash
+cd backend
+powershell.exe -ExecutionPolicy Bypass -Command "npm start"
+```
+Backend runs on: `http://localhost:5000`
 
-### `npm run eject`
+**Start Frontend (Terminal 2):**
+```bash
+cd frontend
+powershell.exe -ExecutionPolicy Bypass -Command "npm start"
+```
+Frontend runs on: `http://localhost:3000`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 🎯 Features
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Frontend (React)
+- **Dashboard** - Overview of restaurant operations
+- **Table Selection** - Manage table availability
+- **Menu** - Browse and select food items
+- **Orders** - Track and manage orders
+- **Kitchen** - Kitchen display system
+- **Payment** - Process payments
+- **Receipt** - Generate receipts
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Backend (Node.js/Express/MongoDB)
+- RESTful API for menu items, tables, and orders
+- MongoDB database with Mongoose ODM
+- CORS enabled for frontend communication
+- Complete CRUD operations
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 📡 API Endpoints
 
-## Learn More
+### Menu
+- `GET /api/menu` - Get all menu items
+- `POST /api/menu` - Create menu item
+- `PUT /api/menu/:id` - Update menu item
+- `DELETE /api/menu/:id` - Delete menu item
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Tables
+- `GET /api/tables` - Get all tables
+- `POST /api/tables` - Create table
+- `PUT /api/tables/:id` - Update table
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Orders
+- `GET /api/orders` - Get all orders
+- `POST /api/orders` - Create order
+- `PUT /api/orders/:id` - Update order
 
-### Code Splitting
+## 🛠️ Technology Stack
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Frontend
+- React 19
+- React Router DOM
+- React Toastify
+- Context API for state management
 
-### Analyzing the Bundle Size
+### Backend
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose ODM
+- CORS
+- dotenv
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 📖 Documentation
 
-### Making a Progressive Web App
+- Frontend README: `frontend/README.md`
+- Backend README: `backend/README.md`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 🔧 Development
 
-### Advanced Configuration
+**Backend Development Mode (with auto-reload):**
+```bash
+cd backend
+powershell.exe -ExecutionPolicy Bypass -Command "npm run dev"
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+**Frontend automatically reloads** when you make changes to the source code.
 
-### Deployment
+## 🧪 Testing
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+**Frontend Tests:**
+```bash
+cd frontend
+powershell.exe -ExecutionPolicy Bypass -Command "npm test"
+```
 
-### `npm run build` fails to minify
+## 📦 Building for Production
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Frontend Build:**
+```bash
+cd frontend
+powershell.exe -ExecutionPolicy Bypass -Command "npm run build"
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch
+3. Commit your changes
+4. Push to the branch
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 💡 Future Enhancements
+
+- [ ] User authentication and authorization
+- [ ] Real-time updates with Socket.io
+- [ ] Reports and analytics
+- [ ] Inventory management
+- [ ] Multi-location support
+- [ ] Mobile app version
